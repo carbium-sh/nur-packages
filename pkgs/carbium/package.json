@@ -3,6 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "carbium": "0.2.14"
+    "carbium": "0.2.15"
   }
 }
