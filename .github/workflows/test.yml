@@ -30,3 +30,8 @@ jobs:
       - run: nix-build -A carbium
       - run: test "$(./result/bin/carbium --version)" = "$(jq -r '.dependencies.carbium' pkgs/carbium/package.json)"
       - run: nix run . -- --version
+      # The README's line, on a Nix that has turned nothing on, against this checkout instead of main.
+      - if: matrix.os == 'ubuntu-latest'
+        run: |
+          line=$(grep -m1 '^nix .*run github:carbium-sh/nur-packages' README.md)
+          docker run --rm -v "$PWD:/src:ro" nixos/nix:2.36.1 sh -c "${line/github:carbium-sh\/nur-packages/path:/src}"

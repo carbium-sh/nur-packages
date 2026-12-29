@@ -10,7 +10,7 @@ Get a free key at [carbium.sh](https://carbium.sh). [API docs](https://carbium.s
 Run it once from the flake:
 
 ```sh
-nix run github:carbium-sh/nur-packages -- --help
+nix --extra-experimental-features 'nix-command flakes' run github:carbium-sh/nur-packages -- --help
 ```
 
 Or build it without flakes:
